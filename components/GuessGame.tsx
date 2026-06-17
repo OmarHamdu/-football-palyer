@@ -27,10 +27,8 @@ export default function GuessGame({ initialPlayer, playerName, difficulty, isRet
   const [revealedCount, setRevealedCount] = useState(initialRevealed);
   const [revealedFirstLetter, setRevealedFirstLetter] = useState(false);
 
-  // دالة التنظيف الاحترافية لكل الدوريات
   const simplifyClubName = (name: string) => {
     if (!name) return '';
-    
     if (name.includes('Internazionale Milano')) return 'Inter Milan';
     if (name.includes('Paris Saint-Germain')) return 'PSG';
     
@@ -56,7 +54,6 @@ export default function GuessGame({ initialPlayer, playerName, difficulty, isRet
     return cleanName;
   };
 
-  // دالة الفلترة السحرية لمنع تكرار الأندية تماماً وضمان مسار فريد للمسيرة
   const getCleanTimeline = (transfers: any) => {
     if (!transfers) return [];
     const clubs: string[] = [];
@@ -74,7 +71,6 @@ export default function GuessGame({ initialPlayer, playerName, difficulty, isRet
       }
     });
     
-    // استخدام Set يضمن عدم تكرار أي نادي مرتين في القائمة المعروضة
     return Array.from(new Set(clubs));
   };
 
@@ -117,11 +113,10 @@ export default function GuessGame({ initialPlayer, playerName, difficulty, isRet
     }
   };
 
-  // لوجيك التخطي وإظهار اللاعب كود واجهة مستخدم احترافي
   const handleSkipPlayer = () => {
     setStatus('skipped');
     setStreak(0);
-    setRevealedCount(timelineClubs.length); // نفتح كل الأندية المقفولة عشان اليوزر يشوف المسيرة كاملة
+    setRevealedCount(timelineClubs.length);
   };
 
   const handleNextPlayer = async () => {
@@ -152,7 +147,6 @@ export default function GuessGame({ initialPlayer, playerName, difficulty, isRet
   return (
     <div className="w-full max-w-3xl mt-4 animate-in slide-in-from-bottom-8 duration-500">
       
-      {/* شريط الإحصائيات */}
       <div className="grid grid-cols-3 gap-2 md:gap-4 mb-6">
         <div className="bg-slate-900/80 border border-amber-500/30 rounded-xl p-3 md:p-4 flex flex-col items-center shadow-[0_0_15px_rgba(245,158,11,0.1)]">
           <span className="text-amber-500 text-lg md:text-2xl mb-1">🏆</span>
@@ -186,7 +180,6 @@ export default function GuessGame({ initialPlayer, playerName, difficulty, isRet
           </div>
         </div>
 
-        {/* التايم لاين المقفول الفريد */}
         <div className="mb-10">
           <div className="flex justify-between items-center mb-6">
             <button 
@@ -232,7 +225,6 @@ export default function GuessGame({ initialPlayer, playerName, difficulty, isRet
           )}
         </div>
 
-        {/* منطقة النتيجة / الإدخال / التخطي */}
         <div className="flex flex-col items-center gap-4 border-t border-white/10 pt-6">
           {status === 'correct' || status === 'skipped' ? (
             <div className="text-center animate-in zoom-in duration-300 w-full">

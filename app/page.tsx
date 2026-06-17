@@ -1,5 +1,7 @@
 import GameWrapper from '../components/GameWrapper';
 
+export const revalidate = 0; 
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 md:p-8 font-sans text-white overflow-x-hidden relative">
