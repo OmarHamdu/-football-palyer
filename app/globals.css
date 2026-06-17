@@ -1,4 +1,8 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* سيب باقي الكود بتاعك زي ما هو تحت التلات سطور دول */
 
 body {
   background-color: #020617; /* لون slate-950 المظلم */
